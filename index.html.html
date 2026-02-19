@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Validation Fix</title>
+
+    <style>
+        body {
+            background: #667eea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: black;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Register</h2>
+
+        <!-- IMPORTANT CHANGE HERE 👇 -->
+        <form id="myForm">
+
+            <input type="text" id="name" placeholder="Name">
+            <span id="nameError" class="error"></span>
+
+            <input type="text" id="email" placeholder="Email">
+            <span id="emailError" class="error"></span>
+
+            <input type="password" id="password" placeholder="Password">
+            <span id="passwordError" class="error"></span>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+
+        // FORM EVENT LISTENER (Most reliable method)
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+
+            event.preventDefault(); // STOP PAGE REFRESH ✅
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let valid = true;
+
+            document.getElementById("nameError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passwordError").innerText = "";
+
+            if (name.trim() === "") {
+                document.getElementById("nameError").innerText = "Name required";
+                valid = false;
+            }
+
+            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (email.trim() === "") {
+                document.getElementById("emailError").innerText = "Email required";
+                valid = false;
+            } 
+            else if (!email.match(pattern)) {
+                document.getElementById("emailError").innerText = "Invalid email";
+                valid = false;
+            }
+
+            if (password === "") {
+                document.getElementById("passwordError").innerText = "Password required";
+                valid = false;
+            }
+
+            if (valid) {
+                alert("Form Submitted Successfully 😎");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
